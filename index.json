@@ -1,0 +1,114 @@
+{
+  "recipes": [
+    {
+      "service": "1und1",
+      "name": "1&1",
+      "description": "Latest invoice from the 1&1 customer portal",
+      "sha256": "fbcda3c3bfb11ca02879a83f6aec41194d9eba1ff9d760566533217ea79c0cf3",
+      "version": "1",
+      "origin": "maintainer",
+      "updated": "2026-12-11",
+      "source": "https://github.com/s-t-e-f-a-n/BillCollector/blob/main/apps/recipes_playwright/recipe-pw__1und1.yaml"
+    },
+    {
+      "service": "buhl",
+      "name": "BUHL",
+      "description": "Latest documents from the BUHL customer portal",
+      "sha256": "3ff399abd880a27f105834c572c9d4b62c74d689f4fdb02fd1aea3242a0d1b4b",
+      "version": "1",
+      "origin": "maintainer",
+      "updated": "2026-12-11",
+      "source": "https://github.com/s-t-e-f-a-n/BillCollector/blob/main/apps/recipes_playwright/recipe-pw__buhl.yaml"
+    },
+    {
+      "service": "cc_genevois",
+      "name": "Crédit Coopératif Genevois",
+      "description": "Latest invoice from the CC Genevois subscriber portal",
+      "sha256": "8f05c75896b21f58b64bd7b321f7fc95124a5d7ac0482f7ebf14d87f88f97f09",
+      "version": "1",
+      "origin": "community",
+      "updated": "2026-12-11",
+      "source": "https://github.com/s-t-e-f-a-n/BillCollector/pull/67"
+    },
+    {
+      "service": "datev",
+      "name": "DATEV",
+      "description": "Latest documents from the DATEV portal",
+      "sha256": "5d5c88a29ba81090d4c908563771ff9ec5aeaf694e0cf292af0150c2db9f5e26",
+      "version": "1",
+      "origin": "maintainer",
+      "updated": "2026-12-11",
+      "source": "https://github.com/s-t-e-f-a-n/BillCollector/blob/main/apps/recipes_playwright/recipe-pw__datev.yaml"
+    },
+    {
+      "service": "freebox",
+      "name": "Freebox",
+      "description": "Latest invoice from the Freebox customer portal",
+      "sha256": "80f2d08234af19c7470ca0791891ea42cd49fa7399e3367f9310ec35368edc88",
+      "version": "1",
+      "origin": "community",
+      "updated": "2026-12-11",
+      "source": "https://github.com/s-t-e-f-a-n/BillCollector/pull/65"
+    },
+    {
+      "service": "freenet_mobilfunk",
+      "name": "Freenet Mobilfunk",
+      "description": "Latest documents from the Freenet Mobilfunk customer portal",
+      "sha256": "ed51277a80ce57356fe8e3be5d1f372f173c578c0221502fe08d6675f3554e78",
+      "version": "1",
+      "origin": "maintainer",
+      "updated": "2026-12-11",
+      "source": "https://github.com/s-t-e-f-a-n/BillCollector/blob/main/apps/recipes_playwright/recipe-pw__freenet_mobilfunk.yaml"
+    },
+    {
+      "service": "fulli",
+      "name": "fulli",
+      "description": "Latest toll invoices from the fulli customer portal",
+      "sha256": "dd4207be659ed7e4bcefdf1edc7dabf43d125c8334df27e2a90eded4e387ea73",
+      "version": "1",
+      "origin": "community",
+      "updated": "2026-12-11",
+      "source": "https://github.com/s-t-e-f-a-n/BillCollector/pull/66"
+    },
+    {
+      "service": "kabeldeutschland",
+      "name": "KabelDeutschland",
+      "description": "Latest invoice from the KabelDeutschland customer portal",
+      "sha256": "d6fd885f8219bc0b4428c6d2936a5b401b25f42f6232a77158363c74f79aa36c",
+      "version": "1",
+      "origin": "maintainer",
+      "updated": "2026-12-11",
+      "source": "https://github.com/s-t-e-f-a-n/BillCollector/blob/main/apps/recipes_playwright/recipe-pw__kabeldeutschland.yaml"
+    },
+    {
+      "service": "netcologne",
+      "name": "NetCologne",
+      "description": "Latest invoice from the NetCologne MeineKundenwelt portal",
+      "sha256": "fa0ec0a293efcaf064060575228926f45242dbb2b09de4a537365815a0fe151f",
+      "version": "1",
+      "origin": "community",
+      "updated": "2026-12-11",
+      "source": "https://github.com/s-t-e-f-a-n/BillCollector/pull/72"
+    },
+    {
+      "service": "nuernberger",
+      "name": "Nürnberger",
+      "description": "Latest documents from the Nürnberger customer portal",
+      "sha256": "e2343bbfe8b6a8dbc09534e5b674c9263562ddf81a5dd9090b10bae0228d027c",
+      "version": "1",
+      "origin": "maintainer",
+      "updated": "2026-12-11",
+      "source": "https://github.com/s-t-e-f-a-n/BillCollector/blob/main/apps/recipes_playwright/recipe-pw__nuernberger.yaml"
+    },
+    {
+      "service": "winsim",
+      "name": "WINSIM",
+      "description": "Latest documents from the WINSIM customer portal",
+      "sha256": "697e0e4ce2de2c7975d0d3794eb233306a337be45c3b150ed9b9d51b898c15c5",
+      "version": "1",
+      "origin": "maintainer",
+      "updated": "2026-12-11",
+      "source": "https://github.com/s-t-e-f-a-n/BillCollector/blob/main/apps/recipes_playwright/recipe-pw__winsim.yaml"
+    }
+  ]
+}
