@@ -7,13 +7,22 @@
 #      "file" field) and matches the YAML's serviceName; every file is
 #      listed in index.json and vice versa; the sha256 matches the file
 #      bytes.
-#   2. JSON Schema validation of each recipe against the engine's
-#      recipe-pw-schema.yaml, fetched live from the engine mirror main
-#      (single source of truth; no vendored copy that drifts).
+#   2. The engine's full gate (billcollector.recipes.validate_recipe -
+#      schema + the goto-first, login, variable, method, safety and notice
+#      contracts) over every recipe: the engine is shallow-cloned from the
+#      mirror main and its exact requirements installed, so the gate tracks
+#      the app (no vendored schema copy that drifts; the app's C3 method
+#      introspection needs the pinned Playwright). The same script runs
+#      locally, so a maintainer's pre-push proof runs what CI runs.
 #
-# CI is contributor convenience. The authoritative gate is the app's
-# validate_recipe at install time (it checks the C3 method surface and
-# goto-first, which a JSON schema cannot).
+# The gate is deny-by-default: a recipe that fails it fails CI. The only
+# exception is the temporary EXEMPT_EVALUATE constant in
+# tools/validate_catalog.py (the three official recipes still on
+# raw-YAML-JS evaluate; removal trigger R2 C4) - it skips only the
+# method-surface layers and never the index/sha256 checks.
+#
+# CI is contributor convenience; the authoritative gate stays the app's
+# validate_recipe at install time (against the installed engine version).
 
 name: ci
 
@@ -30,95 +39,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install dependencies
-        run: python -m pip install --quiet pyyaml jsonschema
+      - name: Clone the engine (mirror main, shallow)
+        run: git clone --quiet --depth 1 --branch main https://github.com/s-t-e-f-a-n/BillCollector.git engine
+      - name: Install the engine's exact dependencies
+        run: python -m pip install --quiet -r engine/apps/requirements.txt
       - name: Validate index and recipes
-        run: |
-          python - <<'PY'
-          import hashlib
-          import json
-          import pathlib
-          import sys
-          import urllib.request
-
-          import jsonschema
-          import yaml
-
-          SCHEMA_URL = (
-              "https://raw.githubusercontent.com/s-t-e-f-a-n/BillCollector/main/"
-              "apps/recipes_playwright/recipe-pw-schema.yaml"
-          )
-          PREFIX = "recipe-pw__"
-          REQUIRED_KEYS = (
-              "service", "name", "description", "sha256",
-              "version", "origin", "updated", "source",
-          )
-          ORIGINS = ("community", "maintainer")
-
-
-          def filename_for(service: str) -> str:
-              return f"{PREFIX}{service.lower().replace(' ', '_')}.yaml"
-
-
-          root = pathlib.Path(".")
-          errors = []
-
-          try:
-              schema = yaml.safe_load(
-                  urllib.request.urlopen(SCHEMA_URL, timeout=30).read()
-              )
-          except Exception as exc:
-              sys.exit(f"could not fetch the engine schema: {exc}")
-
-          try:
-              index = json.loads(
-                  (root / "index.json").read_text(encoding="utf-8")
-              )
-              entries = index["recipes"]
-          except Exception as exc:
-              sys.exit(f"index.json unreadable: {exc}")
-
-          listed = set()
-          for entry in entries:
-              service = entry.get("service")
-              if not service:
-                  errors.append(f"entry without a service key: {entry!r}")
-                  continue
-              for key in REQUIRED_KEYS:
-                  if key not in entry:
-                      errors.append(f"{service}: index entry missing '{key}'")
-              if entry.get("origin") not in ORIGINS:
-                  errors.append(f"{service}: origin must be one of {ORIGINS}")
-              fname = filename_for(service)
-              listed.add(fname)
-              path = root / fname
-              if not path.exists():
-                  errors.append(f"{service}: {fname} is listed but missing")
-                  continue
-              data = path.read_bytes()
-              if hashlib.sha256(data).hexdigest() != entry.get("sha256"):
-                  errors.append(f"{service}: sha256 does not match the file bytes")
-              try:
-                  doc = yaml.safe_load(data)
-              except Exception as exc:
-                  errors.append(f"{service}: YAML parse error: {exc}")
-                  continue
-              names = [s.get("serviceName") for s in (doc or {}).get("services", [])]
-              if service not in names:
-                  errors.append(
-                      f"{service}: serviceName {names} does not match the service key"
-                  )
-              try:
-                  jsonschema.validate(doc, schema)
-              except jsonschema.ValidationError as exc:
-                  errors.append(f"{service}: schema violation: {exc.message}")
-
-          actual = {p.name for p in root.glob(f"{PREFIX}*.yaml")}
-          for fname in sorted(actual - listed):
-              errors.append(f"unlisted recipe file: {fname}")
-
-          if errors:
-              print("\n".join(errors))
-              sys.exit(1)
-          print(f"OK: {len(entries)} recipes consistent with the index, schema valid")
-          PY
+        env:
+          PYTHONPATH: engine/apps
+        run: python tools/validate_catalog.py
