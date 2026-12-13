@@ -34,7 +34,7 @@ services:
     methods:
     - method: locator
       arguments:
-      - selector: '#ok'
+      - selector: 'form#log_form button[type="submit"]'
     - method: click
       arguments:
       - timeout: 30000
