@@ -68,15 +68,14 @@ services:
     step: 7
   - description: Bind every download control to its invoice number.
     methods:
-    - method: evaluate
+    - method: bind_invoice_keys
       arguments:
-      - expression: () => { const bind = () => { const controls = [...document.querySelectorAll('div.svg-link__block[title="Télécharger"]')];
-          for (const el of controls) { const row = el.closest('tr'); const key = row?.cells[1]?.textContent.trim();
-          if (!key) throw new Error('Missing invoice number'); if (el.getAttribute('data-bc-invoice-key')
-          !== key) el.setAttribute('data-bc-invoice-key', key); } }; if (!document.querySelector('div.svg-link__block[title="Télécharger"]'))
-          throw new Error('No invoice controls'); bind(); window.__bcInvoiceObserver?.disconnect(); window.__bcInvoiceObserver
-          = new MutationObserver(bind); window.__bcInvoiceObserver.observe(document.body, {childList:true,
-          subtree:true}); }
+      - locator:
+          selector: 'div.svg-link__block[title="Télécharger"]'
+        key_from:
+          row_cell: 1
+        key_attribute: data-bc-invoice-key
+        rebind_on_change: true
     step: 8
   - description: Download every listed invoice PDF.
     methods:

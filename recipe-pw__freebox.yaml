@@ -48,25 +48,21 @@ services:
       arguments:
       - timeout: 30000
   - step: 6
-    description: Expand every invoice year without closing the other years.
+    description: Expand every invoice year and bind each invoice to its source month and year.
     methods:
-    - method: evaluate
+    - method: bind_invoice_keys
       arguments:
-      - expression: () => document.querySelectorAll('div.listblock.accordion.closed').forEach(e => e.classList.replace('closed','open'))
+      - locator:
+          selector: "a[href*='facture_pdf.pl'].btn_download[title='Télécharger votre facture en PDF']"
+        key_from:
+          row_cell: 1
+        key_format: month_year
+        key_attribute: data-bc-invoice-key
+        expand:
+          selector: div.listblock.accordion.closed
+          class_from: closed
+          class_to: open
   - step: 7
-    description: Bind each invoice to its source month and year.
-    methods:
-    - method: evaluate
-      arguments:
-      - expression: '() => { const months = [''janvier'',''fevrier'',''mars'',''avril'',''mai'',''juin'',''juillet'',''aout'',''septembre'',''octobre'',''novembre'',''decembre''];
-          const seen = new Set(); const links = [...document.querySelectorAll("a[href*=''facture_pdf.pl''].btn_download[title=''Télécharger
-          votre facture en PDF'']")]; if (!links.length) throw new Error(''No invoice controls''); for
-          (const link of links) { const label = link.closest(''li'')?.querySelectorAll('':scope > span.col'')[1]?.textContent.normalize(''NFD'').replace(/[\u0300-\u036f]/g,'''').trim().toLowerCase();
-          const match = label?.match(/^([a-z]+)\s+(\d{4})$/); const month = match ? months.indexOf(match[1])
-          + 1 : 0; if (!month) throw new Error(''Missing invoice period''); const key = match[2] + ''-''
-          + String(month).padStart(2,''0''); if (seen.has(key)) throw new Error(''Ambiguous invoice period'');
-          seen.add(key); link.setAttribute(''data-bc-invoice-key'',key); } }'
-  - step: 8
     description: Download every PDF invoice in the Freebox history.
     methods:
     - method: locator

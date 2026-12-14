@@ -100,19 +100,16 @@ services:
   - step: 11
     description: Bind invoice links to their source billing period.
     methods:
-    - method: evaluate
+    - method: bind_invoice_keys
       arguments:
-      - expression: '() => { const months = [''janvier'',''fevrier'',''mars'',''avril'',''mai'',''juin'',''juillet'',''aout'',''septembre'',''octobre'',''novembre'',''decembre''];
-          const seen = new Set(); const links = [...document.querySelectorAll("#js--transactions-list
-          li.data-list__item:not(.visually-hidden) a[href^=''/customer-space/invoice/download/'']")];
-          if (!links.length || document.querySelector(''#js--transactions-list li.data-list__item.visually-hidden''))
-          throw new Error(''Invoice pagination incomplete''); for (const link of links) { const field
-          = link.closest(''li'').querySelector(''.InvoiceInfo-list-item-period''); const label = [...field.childNodes].filter(n=>n.nodeType===Node.TEXT_NODE).map(n=>n.textContent).join(''
-          '').normalize(''NFD'').replace(/[\u0300-\u036f]/g,'''').trim().toLowerCase(); const match =
-          label.match(/^([a-z]+)\s+(\d{4})$/); const month = match ? months.indexOf(match[1]) + 1 : 0;
-          if (!month) throw new Error(''Missing invoice period''); const key = match[2] + ''-'' + String(month).padStart(2,''0'');
-          if (seen.has(key)) throw new Error(''Ambiguous invoice period''); seen.add(key); link.setAttribute(''data-bc-invoice-key'',key);
-          } }'
+      - locator:
+          selector: "#js--transactions-list li.data-list__item:not(.visually-hidden) a[href^='/customer-space/invoice/download/']"
+        key_from:
+          cell_selector: .InvoiceInfo-list-item-period
+        key_format: month_year
+        key_attribute: data-bc-invoice-key
+        incomplete_if:
+          selector: '#js--transactions-list li.data-list__item.visually-hidden'
   - description: Download every listed invoice PDF.
     methods:
     - method: locator

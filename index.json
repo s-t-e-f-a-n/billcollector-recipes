@@ -34,10 +34,10 @@
       "service": "cc_genevois",
       "name": "Crédit Coopératif Genevois",
       "description": "Latest invoice from the CC Genevois subscriber portal",
-      "sha256": "8f05c75896b21f58b64bd7b321f7fc95124a5d7ac0482f7ebf14d87f88f97f09",
-      "version": "1",
+      "sha256": "56db62e932c4383d4c23625d07608cf357f231209a2239cc6f0ce86d1e94bed7",
+      "version": "2",
       "origin": "community",
-      "updated": "2026-12-11",
+      "updated": "2026-12-14",
       "source": "https://github.com/s-t-e-f-a-n/BillCollector/pull/67"
     },
     {
@@ -54,10 +54,10 @@
       "service": "freebox",
       "name": "Freebox",
       "description": "Latest invoice from the Freebox customer portal",
-      "sha256": "80f2d08234af19c7470ca0791891ea42cd49fa7399e3367f9310ec35368edc88",
-      "version": "1",
+      "sha256": "92d3d20e099998bb335eabe19e6effc895018ff7d27c1d00ade1d7a92ea10fad",
+      "version": "2",
       "origin": "community",
-      "updated": "2026-12-11",
+      "updated": "2026-12-14",
       "source": "https://github.com/s-t-e-f-a-n/BillCollector/pull/65"
     },
     {
@@ -74,10 +74,10 @@
       "service": "fulli",
       "name": "fulli",
       "description": "Latest toll invoices from the fulli customer portal",
-      "sha256": "dd4207be659ed7e4bcefdf1edc7dabf43d125c8334df27e2a90eded4e387ea73",
-      "version": "1",
+      "sha256": "f3b0fb5f574768b23b62351cf29b87ec9a1a2667e5d12f8fae5a22cfbcdce617",
+      "version": "2",
       "origin": "community",
-      "updated": "2026-12-11",
+      "updated": "2026-12-14",
       "source": "https://github.com/s-t-e-f-a-n/BillCollector/pull/66"
     },
     {
