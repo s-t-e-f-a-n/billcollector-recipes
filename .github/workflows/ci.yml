@@ -15,11 +15,7 @@
 #      introspection needs the pinned Playwright). The same script runs
 #      locally, so a maintainer's pre-push proof runs what CI runs.
 #
-# The gate is deny-by-default: a recipe that fails it fails CI. The only
-# exception is the temporary EXEMPT_EVALUATE constant in
-# tools/validate_catalog.py (the three official recipes still on
-# raw-YAML-JS evaluate; removal trigger R2 C4) - it skips only the
-# method-surface layers and never the index/sha256 checks.
+# The gate is deny-by-default: a recipe that fails it fails CI.
 #
 # CI is contributor convenience; the authoritative gate stays the app's
 # validate_recipe at install time (against the installed engine version).
