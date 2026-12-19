@@ -8,7 +8,7 @@
       "version": "1",
       "origin": "maintainer",
       "updated": "2026-12-11",
-      "source": "https://github.com/s-t-e-f-a-n/BillCollector/blob/main/apps/recipes_playwright/recipe-pw__1und1.yaml"
+      "source": "https://github.com/s-t-e-f-a-n/billcollector-recipes/blob/main/recipe-pw__1und1.yaml"
     },
     {
       "service": "buhl",
@@ -18,7 +18,7 @@
       "version": "1",
       "origin": "maintainer",
       "updated": "2026-12-11",
-      "source": "https://github.com/s-t-e-f-a-n/BillCollector/blob/main/apps/recipes_playwright/recipe-pw__buhl.yaml"
+      "source": "https://github.com/s-t-e-f-a-n/billcollector-recipes/blob/main/recipe-pw__buhl.yaml"
     },
     {
       "service": "bourse_direct",
@@ -48,7 +48,7 @@
       "version": "1",
       "origin": "maintainer",
       "updated": "2026-12-11",
-      "source": "https://github.com/s-t-e-f-a-n/BillCollector/blob/main/apps/recipes_playwright/recipe-pw__datev.yaml"
+      "source": "https://github.com/s-t-e-f-a-n/billcollector-recipes/blob/main/recipe-pw__datev.yaml"
     },
     {
       "service": "freebox",
@@ -68,7 +68,7 @@
       "version": "1",
       "origin": "maintainer",
       "updated": "2026-12-11",
-      "source": "https://github.com/s-t-e-f-a-n/BillCollector/blob/main/apps/recipes_playwright/recipe-pw__freenet_mobilfunk.yaml"
+      "source": "https://github.com/s-t-e-f-a-n/billcollector-recipes/blob/main/recipe-pw__freenet_mobilfunk.yaml"
     },
     {
       "service": "fulli",
@@ -88,7 +88,7 @@
       "version": "1",
       "origin": "maintainer",
       "updated": "2026-12-11",
-      "source": "https://github.com/s-t-e-f-a-n/BillCollector/blob/main/apps/recipes_playwright/recipe-pw__kabeldeutschland.yaml"
+      "source": "https://github.com/s-t-e-f-a-n/billcollector-recipes/blob/main/recipe-pw__kabeldeutschland.yaml"
     },
     {
       "service": "netcologne",
@@ -108,7 +108,7 @@
       "version": "1",
       "origin": "maintainer",
       "updated": "2026-12-11",
-      "source": "https://github.com/s-t-e-f-a-n/BillCollector/blob/main/apps/recipes_playwright/recipe-pw__nuernberger.yaml"
+      "source": "https://github.com/s-t-e-f-a-n/billcollector-recipes/blob/main/recipe-pw__nuernberger.yaml"
     },
     {
       "service": "winsim",
@@ -118,7 +118,7 @@
       "version": "1",
       "origin": "maintainer",
       "updated": "2026-12-11",
-      "source": "https://github.com/s-t-e-f-a-n/BillCollector/blob/main/apps/recipes_playwright/recipe-pw__winsim.yaml"
+      "source": "https://github.com/s-t-e-f-a-n/billcollector-recipes/blob/main/recipe-pw__winsim.yaml"
     }
   ]
 }
