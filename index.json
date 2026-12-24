@@ -21,16 +21,6 @@
       "source": "https://github.com/s-t-e-f-a-n/billcollector-recipes/blob/main/recipe-pw__buhl.yaml"
     },
     {
-      "service": "bourse_direct",
-      "name": "Bourse Direct",
-      "description": "Original operation notices of the offered months for one PEA or PEA-PME account",
-      "sha256": "49770a0e382e3d2e6bde695d5d9e4552328a01ebe9383fc0aeb2f4bede94465a",
-      "version": "1",
-      "origin": "community",
-      "updated": "2026-12-13",
-      "source": "https://github.com/s-t-e-f-a-n/BillCollector/pull/74"
-    },
-    {
       "service": "cc_genevois",
       "name": "Crédit Coopératif Genevois",
       "description": "Latest invoice from the CC Genevois subscriber portal",
