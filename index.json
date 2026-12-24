@@ -94,10 +94,10 @@
       "service": "nuernberger",
       "name": "Nürnberger",
       "description": "Latest documents from the Nürnberger customer portal",
-      "sha256": "e2343bbfe8b6a8dbc09534e5b674c9263562ddf81a5dd9090b10bae0228d027c",
-      "version": "1",
+      "sha256": "309a4c28d0dc5c4d2f7f8c33dbb2d3ebc66cd30c9abde2bb6da44566f4e12e66",
+      "version": "2",
       "origin": "maintainer",
-      "updated": "2026-12-11",
+      "updated": "2026-12-24",
       "source": "https://github.com/s-t-e-f-a-n/billcollector-recipes/blob/main/recipe-pw__nuernberger.yaml"
     },
     {
