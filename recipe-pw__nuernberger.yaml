@@ -12,35 +12,43 @@ services:
   - step: 2
     description: ''
     methods:
-    - method: get_by_placeholder
+    - method: get_by_label
       arguments:
-      - text: z. B. meinBenutzername
+      - text: E-Mail-Adresse
+      - exact: true
     - method: click
+    graceful: true
   - step: 3
     description: ''
     methods:
-    - method: get_by_placeholder
+    - method: get_by_label
       arguments:
-      - text: z. B. meinBenutzername
+      - text: E-Mail-Adresse
+      - exact: true
     - method: fill
       arguments:
       - value: '{{USERNAME}}'
+    graceful: true
   - step: 4
     description: ''
     methods:
-    - method: get_by_placeholder
+    - method: get_by_label
       arguments:
       - text: Passwort
+      - exact: true
     - method: click
+    graceful: true
   - step: 5
     description: ''
     methods:
-    - method: get_by_placeholder
+    - method: get_by_label
       arguments:
       - text: Passwort
+      - exact: true
     - method: fill
       arguments:
       - value: '{{PASSWORD}}'
+    graceful: true
   - step: 6
     description: ''
     methods:
@@ -69,7 +77,7 @@ services:
       - method: get_by_role
         arguments:
         - role: link
-        - name: Leistungsabrechnung PDF
+        - name: Leistungsabrechnung
       - method: first
       - method: click
   - step: 10
@@ -83,7 +91,7 @@ services:
       - method: get_by_role
         arguments:
         - role: link
-        - name: Vertragsinformation PDF
+        - name: Vertragsinformation
       - method: first
       - method: click
   - step: 12
