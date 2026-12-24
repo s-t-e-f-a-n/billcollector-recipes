@@ -1,0 +1,71 @@
+$schema: recipe-pw-schema.yaml
+services:
+- serviceName: coned
+  description: Latest bill PDF from the Con Edison My Account portal (Bill History).
+  steps:
+  - step: 1
+    description: Open the ConEd login page.
+    methods:
+    - method: goto
+      arguments:
+      - url: https://www.coned.com/en/login
+      - wait_until: domcontentloaded
+  - step: 2
+    description: Log in with the vault email and password on the remembered device.
+    methods:
+    - method: login
+      arguments:
+      - success:
+          text: Hello
+      - timeout_ms: 15000
+      - session_timeout_ms: 3000
+      - max_failures: 2
+    phases:
+    - success:
+        text: Hello
+      steps:
+      - step: 21
+        description: Fill the Email Address field.
+        methods:
+        - method: locator
+          arguments:
+          - selector: '#form-login-email'
+        - method: fill
+          arguments:
+          - value: '{{USERNAME}}'
+      - step: 22
+        description: Fill the Password field.
+        methods:
+        - method: locator
+          arguments:
+          - selector: '#form-login-password'
+        - method: fill
+          arguments:
+          - value: '{{PASSWORD}}'
+      submit:
+        step: 23
+        description: Click Log In.
+        methods:
+        - method: locator
+          arguments:
+          - selector: button.js-login-submit-button
+        - method: click
+  - step: 3
+    description: Open Bill History & Assistance.
+    methods:
+    - method: goto
+      arguments:
+      - url: https://www.coned.com/en/accounts-billing/my-account/bill-history-assistance
+      - wait_until: domcontentloaded
+  - step: 4
+    description: Download the newest bill PDF (the first View Bill link in the list).
+    methods:
+    - method: expect_download
+    steps:
+    - step: 41
+      methods:
+      - method: locator
+        arguments:
+        - selector: a.js-bill-link
+      - method: first
+      - method: click

@@ -31,6 +31,16 @@
       "source": "https://github.com/s-t-e-f-a-n/BillCollector/pull/67"
     },
     {
+      "service": "coned",
+      "name": "Con Edison",
+      "description": "Latest bill PDF from the Con Edison My Account portal",
+      "sha256": "e396c14c20e662bb7accc45cecef67741cb90078f9239b09d83b292364a4737f",
+      "version": "1",
+      "origin": "community",
+      "updated": "2026-12-24",
+      "source": "https://github.com/s-t-e-f-a-n/billcollector-recipes/issues/4"
+    },
+    {
       "service": "datev",
       "name": "DATEV",
       "description": "Latest documents from the DATEV portal",
