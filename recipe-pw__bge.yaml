@@ -1,0 +1,68 @@
+$schema: recipe-pw-schema.yaml
+services:
+- serviceName: bge
+  description: Baltimore Gas and Electric - current bill PDF for the default account.
+  steps:
+  - step: 1
+    description: Open the dashboard through the login page (skips the form if the session is still valid).
+    methods:
+    - method: goto
+      arguments:
+      - url: https://secure.bge.com/Pages/Login.aspx?Target=%2faccounts%2fdashboard
+      - wait_until: domcontentloaded
+  - step: 2
+    description: Sign in. If BGE asks for a verification code the run pauses; finish in the live view, then resume.
+    methods:
+    - method: login
+      arguments:
+      - success:
+          selector: ':nth-match(:is(button, a):visible:has-text("Sign Out"), 1)'
+        max_failures: 2
+        session_timeout_ms: 10000
+        timeout_ms: 45000
+    steps:
+    - step: 21
+      description: Email or username.
+      methods:
+      - method: locator
+        arguments:
+        - selector: '#signInName'
+      - method: fill
+        arguments:
+        - value: '{{USERNAME}}'
+    - step: 22
+      description: Password.
+      methods:
+      - method: locator
+        arguments:
+        - selector: '#password'
+      - method: fill
+        arguments:
+        - value: '{{PASSWORD}}'
+    submit:
+      step: 23
+      description: Submit the sign-in form.
+      methods:
+      - method: locator
+        arguments:
+        - selector: button#next
+      - method: click
+  - step: 3
+    description: Open the bill details page.
+    methods:
+    - method: goto
+      arguments:
+      - url: https://secure.bge.com/MyAccount/MyBillUsage/pages/secure/MyBillDetails.aspx
+      - wait_until: domcontentloaded
+  - step: 4
+    description: Download the current bill with View Bill.
+    methods:
+    - method: expect_download
+    steps:
+    - step: 41
+      description: Click View Bill.
+      methods:
+      - method: locator
+        arguments:
+        - selector: ':nth-match(:is(a, button, input, [role="button"]):visible:has-text("View Bill"):not(:has-text("View Bill Details")), 1)'
+      - method: click
