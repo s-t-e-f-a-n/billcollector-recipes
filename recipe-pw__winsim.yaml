@@ -16,6 +16,7 @@ services:
       arguments:
       - selector: "#UserLoginType_alias"
     - method: click
+    graceful: true
   - step: 3
     description: ''
     methods:
@@ -25,6 +26,7 @@ services:
     - method: fill
       arguments:
       - value: "{{USERNAME}}"
+    graceful: true
   - step: 4
     description: ''
     methods:
@@ -32,6 +34,7 @@ services:
       arguments:
       - text: "Servicewelt-Passwort:"
     - method: click
+    graceful: true
   - step: 5
     description: ''
     methods:
@@ -41,6 +44,7 @@ services:
     - method: fill
       arguments:
       - value: "{{PASSWORD}}"
+    graceful: true
   - step: 6
     description: ''
     methods:
