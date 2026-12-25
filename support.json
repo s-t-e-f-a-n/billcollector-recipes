@@ -1,0 +1,5 @@
+{
+  "min_contributing_version": "0.9.0",
+  "current_schema_version": 1,
+  "supported_schema_versions": [1]
+}
