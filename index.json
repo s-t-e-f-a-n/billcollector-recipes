@@ -12,7 +12,7 @@
     },
     {
       "service": "bge",
-      "name": "BGE",
+      "name": "Baltimore Gas & Electric",
       "description": "Current bill PDF from the Baltimore Gas and Electric (BGE) My Account portal",
       "sha256": "acd6b9d9bf7e8646c0d3101bacbb1fcea04e62a66ce0babb1fd4e914b7039eb8",
       "version": "1",

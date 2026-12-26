@@ -45,6 +45,9 @@ be installed, and again before every run.
 - **file**: `recipe-pw__<service>.yaml` — the key derived exactly as the
   engine does it (`config.recipe_filename_for` in the engine repo).
 - The YAML's `serviceName` must equal the service key.
+- The `name` in `index.json` is the provider's full official name
+  (e.g. "Baltimore Gas & Electric"), not an abbreviation or all-caps
+  acronym — it is what users see in the app's recipe catalog.
 - `index.json` lists every recipe file and vice versa; the `sha256` is
   computed over the file bytes. Bump `version` and set `updated` on
   every change to a recipe.
