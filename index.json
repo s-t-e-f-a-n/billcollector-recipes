@@ -54,10 +54,10 @@
       "service": "datev",
       "name": "DATEV",
       "description": "Latest documents from the DATEV portal",
-      "sha256": "5d5c88a29ba81090d4c908563771ff9ec5aeaf694e0cf292af0150c2db9f5e26",
-      "version": "1",
+      "sha256": "188a0082ebb898cbd80a82a99069329143755f114a7baecde5508c3d6a291b61",
+      "version": "2",
       "origin": "maintainer",
-      "updated": "2026-12-11",
+      "updated": "2026-12-25",
       "source": "https://github.com/s-t-e-f-a-n/billcollector-recipes/blob/main/recipe-pw__datev.yaml"
     },
     {
@@ -124,10 +124,10 @@
       "service": "winsim",
       "name": "WINSIM",
       "description": "Latest documents from the WINSIM customer portal",
-      "sha256": "697e0e4ce2de2c7975d0d3794eb233306a337be45c3b150ed9b9d51b898c15c5",
-      "version": "1",
+      "sha256": "2a6f38aaf63e72d85043f9a43865aad9326e96adcd78be0ada2fb1ab8811019d",
+      "version": "2",
       "origin": "maintainer",
-      "updated": "2026-12-11",
+      "updated": "2026-12-25",
       "source": "https://github.com/s-t-e-f-a-n/billcollector-recipes/blob/main/recipe-pw__winsim.yaml"
     }
   ]

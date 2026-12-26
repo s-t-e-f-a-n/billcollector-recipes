@@ -34,6 +34,7 @@ services:
       arguments:
       - text: "E-mail address"
     - method: click
+    graceful: true
   - step: 5
     description: ''
     methods:
@@ -43,6 +44,7 @@ services:
     - method: fill
       arguments:
       - value: "{{USERNAME}}"
+    graceful: true
   - step: 6
     description: ''
     methods:
@@ -51,6 +53,7 @@ services:
       - text: "Password"
       - exact: true
     - method: click
+    graceful: true
   - step: 7
     description: ''
     methods:
@@ -61,6 +64,7 @@ services:
     - method: fill
       arguments:
       - value: "{{PASSWORD}}"
+    graceful: true
   - step: 8
     description: ''
     methods:
