@@ -8,7 +8,8 @@
       "version": "1",
       "origin": "maintainer",
       "updated": "2026-12-11",
-      "source": "https://github.com/s-t-e-f-a-n/billcollector-recipes/blob/main/recipe-pw__1und1.yaml"
+      "source": "https://github.com/s-t-e-f-a-n/billcollector-recipes/blob/main/recipe-pw__1und1.yaml",
+      "country": "DE"
     },
     {
       "service": "bge",
@@ -18,7 +19,10 @@
       "version": "1",
       "origin": "community",
       "updated": "2026-12-25",
-      "source": "https://github.com/s-t-e-f-a-n/billcollector-recipes/pull/6"
+      "source": "https://github.com/s-t-e-f-a-n/billcollector-recipes/pull/6",
+      "country": "US",
+      "verified_at": "2026-12-25",
+      "verified_by": "community"
     },
     {
       "service": "buhl",
@@ -28,7 +32,8 @@
       "version": "1",
       "origin": "maintainer",
       "updated": "2026-12-11",
-      "source": "https://github.com/s-t-e-f-a-n/billcollector-recipes/blob/main/recipe-pw__buhl.yaml"
+      "source": "https://github.com/s-t-e-f-a-n/billcollector-recipes/blob/main/recipe-pw__buhl.yaml",
+      "country": "DE"
     },
     {
       "service": "cc_genevois",
@@ -38,7 +43,8 @@
       "version": "2",
       "origin": "community",
       "updated": "2026-12-14",
-      "source": "https://github.com/s-t-e-f-a-n/BillCollector/pull/67"
+      "source": "https://github.com/s-t-e-f-a-n/BillCollector/pull/67",
+      "country": "CH"
     },
     {
       "service": "coned",
@@ -48,7 +54,10 @@
       "version": "1",
       "origin": "community",
       "updated": "2026-12-24",
-      "source": "https://github.com/s-t-e-f-a-n/billcollector-recipes/issues/4"
+      "source": "https://github.com/s-t-e-f-a-n/billcollector-recipes/issues/4",
+      "country": "US",
+      "verified_at": "2026-12-24",
+      "verified_by": "community"
     },
     {
       "service": "datev",
@@ -58,7 +67,8 @@
       "version": "2",
       "origin": "maintainer",
       "updated": "2026-12-25",
-      "source": "https://github.com/s-t-e-f-a-n/billcollector-recipes/blob/main/recipe-pw__datev.yaml"
+      "source": "https://github.com/s-t-e-f-a-n/billcollector-recipes/blob/main/recipe-pw__datev.yaml",
+      "country": "DE"
     },
     {
       "service": "freebox",
@@ -68,7 +78,8 @@
       "version": "3",
       "origin": "community",
       "updated": "2026-12-21",
-      "source": "https://github.com/s-t-e-f-a-n/BillCollector/pull/65"
+      "source": "https://github.com/s-t-e-f-a-n/BillCollector/pull/65",
+      "country": "FR"
     },
     {
       "service": "freenet_mobilfunk",
@@ -78,7 +89,8 @@
       "version": "1",
       "origin": "maintainer",
       "updated": "2026-12-11",
-      "source": "https://github.com/s-t-e-f-a-n/billcollector-recipes/blob/main/recipe-pw__freenet_mobilfunk.yaml"
+      "source": "https://github.com/s-t-e-f-a-n/billcollector-recipes/blob/main/recipe-pw__freenet_mobilfunk.yaml",
+      "country": "DE"
     },
     {
       "service": "fulli",
@@ -88,7 +100,8 @@
       "version": "2",
       "origin": "community",
       "updated": "2026-12-14",
-      "source": "https://github.com/s-t-e-f-a-n/BillCollector/pull/66"
+      "source": "https://github.com/s-t-e-f-a-n/BillCollector/pull/66",
+      "country": "DE"
     },
     {
       "service": "kabeldeutschland",
@@ -98,7 +111,8 @@
       "version": "1",
       "origin": "maintainer",
       "updated": "2026-12-11",
-      "source": "https://github.com/s-t-e-f-a-n/billcollector-recipes/blob/main/recipe-pw__kabeldeutschland.yaml"
+      "source": "https://github.com/s-t-e-f-a-n/billcollector-recipes/blob/main/recipe-pw__kabeldeutschland.yaml",
+      "country": "DE"
     },
     {
       "service": "netcologne",
@@ -108,7 +122,8 @@
       "version": "1",
       "origin": "community",
       "updated": "2026-12-11",
-      "source": "https://github.com/s-t-e-f-a-n/BillCollector/pull/72"
+      "source": "https://github.com/s-t-e-f-a-n/BillCollector/pull/72",
+      "country": "DE"
     },
     {
       "service": "nuernberger",
@@ -118,7 +133,10 @@
       "version": "2",
       "origin": "maintainer",
       "updated": "2026-12-24",
-      "source": "https://github.com/s-t-e-f-a-n/billcollector-recipes/blob/main/recipe-pw__nuernberger.yaml"
+      "source": "https://github.com/s-t-e-f-a-n/billcollector-recipes/blob/main/recipe-pw__nuernberger.yaml",
+      "country": "DE",
+      "verified_at": "2026-12-23",
+      "verified_by": "maintainer"
     },
     {
       "service": "winsim",
@@ -128,7 +146,8 @@
       "version": "2",
       "origin": "maintainer",
       "updated": "2026-12-25",
-      "source": "https://github.com/s-t-e-f-a-n/billcollector-recipes/blob/main/recipe-pw__winsim.yaml"
+      "source": "https://github.com/s-t-e-f-a-n/billcollector-recipes/blob/main/recipe-pw__winsim.yaml",
+      "country": "DE"
     }
   ]
 }
