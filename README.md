@@ -18,7 +18,11 @@ be installed, and again before every run.
   `service` key, a display `name`, a `description`, the `sha256` of the
   recipe file (so the app can detect updates without extra fetches), a
   `version`, the `origin` (`community` or `maintainer`), the `updated`
-  date, and a `source` link (the PR or file the recipe came from).
+  date, and a `source` link (the PR or file the recipe came from). Three
+  keys are optional and validated only when present: `country` (the ISO
+  3166-1 alpha-2 code of the country the service operates in),
+  `verified_at` (the date of the last verified run, `YYYY-MM-DD`), and
+  `verified_by` (`community` or `maintainer`).
 - The layout is flat, using the exact filename convention the engine uses
   internally: `recipe-pw__<service>.yaml` (service key lowercased, spaces
   become underscores). A file here is drop-in installable — that is why
@@ -34,9 +38,45 @@ be installed, and again before every run.
 1. New provider? Open an issue first — the maintainer can help with a
    capture — then fork and add or fix a recipe.
 2. Open a pull request against `main`.
-3. The maintainer reviews: CI green + a spot-checked install of the
-   recipe against a development build.
+3. The maintainer reviews: CI green + file-bound run evidence (see
+   [Run evidence](#run-evidence)), or — when the PR carries none — a
+   spot-checked install of the recipe against a development build.
 4. The PR is merged — you keep your credit on `main`.
+
+## Run evidence
+
+A recipe is worth trusting because it was actually run on a live
+BillCollector instance, not because it parses. The contributor attests to
+that in the PR; CI never re-runs the recipe (it has no portal credentials,
+by design), so the evidence is **attestation, not proof**.
+
+Two trailers in the PR body (or a commit message) make the attestation:
+
+    Verified-At: 2026-12-25 10:00:00
+    Verified-Recipe-Sha256: <sha256 of the recipe file bytes the run used>
+
+The in-app **Contribute → Push** flow writes both trailers for you from the
+verified run, so most PRs never need them by hand. For hand-written PRs, add
+the two lines to the PR description.
+
+The `pr-evidence-gate` check binds the claim to the PR's file bytes: the
+`Verified-Recipe-Sha256` must match at least one `recipe-pw__*.yaml` file
+changed in the PR (as it exists at the PR head). It reports one of five
+outcomes:
+
+| outcome      | meaning                                                                                          | result          |
+|--------------|--------------------------------------------------------------------------------------------------|-----------------|
+| `verified`   | both trailers, and the sha matches a changed recipe file                                         | pass            |
+| `unbound`    | `Verified-At` present without `Verified-Recipe-Sha256`                                           | pass + warning  |
+| `unverified` | no `Verified-At` claim: recipe changed without one, a docs-only PR that carries one, or an orphan sha | pass            |
+| `none`       | no run-evidence trailers and no recipe files changed                                             | pass            |
+| `mismatch`   | both trailers, but the sha matches no changed recipe file                                        | **fail**        |
+
+**Merge rule.** A recipe PR merges when CI is green **and** it carries
+`verified` evidence. PRs with `unverified`, `unbound`, or `none` (no
+file-bound run evidence) still merge, but the maintainer spot-checks an
+install of the recipe against a development build first. `mismatch` blocks
+the merge until the claim is corrected or removed.
 
 ## Naming
 
