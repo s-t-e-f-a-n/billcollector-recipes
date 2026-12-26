@@ -11,6 +11,16 @@
       "source": "https://github.com/s-t-e-f-a-n/billcollector-recipes/blob/main/recipe-pw__1und1.yaml"
     },
     {
+      "service": "bge",
+      "name": "Baltimore Gas & Electric",
+      "description": "Current bill PDF from the Baltimore Gas and Electric (BGE) My Account portal",
+      "sha256": "acd6b9d9bf7e8646c0d3101bacbb1fcea04e62a66ce0babb1fd4e914b7039eb8",
+      "version": "1",
+      "origin": "community",
+      "updated": "2026-12-25",
+      "source": "https://github.com/s-t-e-f-a-n/billcollector-recipes/pull/6"
+    },
+    {
       "service": "buhl",
       "name": "BUHL",
       "description": "Latest documents from the BUHL customer portal",
