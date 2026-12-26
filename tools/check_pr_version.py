@@ -8,8 +8,7 @@ import re
 import sys
 
 SEMVER_RE = re.compile(r"^v?(\d+)\.(\d+)(?:\.(\d+))?")
-VERSION_TRAILER_RE = re.compile(r"(?im)^BillCollector-Version:\s*(\S+)")
-SCHEMA_TRAILER_RE = re.compile(r"(?im)^Recipe-Schema:\s*(\d+)")
+TRAILER_RE = re.compile(r"(?m)^([A-Za-z][A-Za-z0-9_-]*):\s*(.*)$")
 
 
 def parse_semver(raw: str | None) -> tuple[int, int, int] | None:
@@ -21,20 +20,39 @@ def parse_semver(raw: str | None) -> tuple[int, int, int] | None:
     return (int(m.group(1)), int(m.group(2)), int(m.group(3) or 0))
 
 
-def extract_trailers(texts: list[str]) -> tuple[str | None, int | None]:
-    bc_version = None
-    recipe_schema = None
+def extract_trailer_map(texts: list[str]) -> dict[str, str]:
+    """Merge every ``Key: value`` trailer line across ``texts`` into one
+    dict keyed by the lowercased key.
+
+    A trailer is a line that starts at column zero with a key
+    (``[A-Za-z][A-Za-z0-9_-]*``) followed by a colon; the value is the rest
+    of the line, stripped. Keys match case-insensitively (stored
+    lowercased). The first occurrence of a key wins - later duplicates are
+    ignored - mirroring the per-trailer first-occurrence behavior of
+    :func:`extract_trailers`. Lines with leading whitespace, or without a
+    ``Key:`` prefix (prose, URLs, list items), are not trailers.
+    """
+    trailers: dict[str, str] = {}
     for text in texts:
         if not text:
             continue
-        if bc_version is None:
-            m = VERSION_TRAILER_RE.search(text)
-            if m:
-                bc_version = m.group(1).strip()
-        if recipe_schema is None:
-            m = SCHEMA_TRAILER_RE.search(text)
-            if m:
-                recipe_schema = int(m.group(1))
+        for m in TRAILER_RE.finditer(text):
+            key = m.group(1).lower()
+            if key not in trailers:
+                trailers[key] = m.group(2).strip()
+    return trailers
+
+
+def extract_trailers(texts: list[str]) -> tuple[str | None, int | None]:
+    trailers = extract_trailer_map(texts)
+    bc_version = trailers.get("billcollector-version")
+    recipe_schema = trailers.get("recipe-schema")
+    if bc_version is not None:
+        m = re.match(r"\S+", bc_version)
+        bc_version = m.group(0) if m else None
+    if recipe_schema is not None:
+        m = re.match(r"\d+", recipe_schema)
+        recipe_schema = int(m.group(0)) if m else None
     return bc_version, recipe_schema
 
 
