@@ -46,31 +46,50 @@ jobs:
               fh.write(f"supported={'true' if result['supported'] else 'false'}\n")
               fh.write(f"result={json.dumps(result)}\n")
           print(json.dumps(result, indent=2))
+          if not result["supported"]:
+              sys.exit(1)
           PY
       - name: Label and comment when client version is unsupported
+        if: ${{ !cancelled() }}
         uses: actions/github-script@v7
         env:
           VERSION_RESULT: ${{ steps.version.outputs.result }}
         with:
           script: |
-            const result = JSON.parse(process.env.VERSION_RESULT);
+            // Fork PRs get a read-only GITHUB_TOKEN, so issues API calls are
+            // best-effort: log a warning on failure instead of failing the job.
+            const raw = process.env.VERSION_RESULT;
+            if (!raw) {
+              console.warn('pr-version-gate: missing VERSION_RESULT; skipping label handling');
+              return;
+            }
+            const result = JSON.parse(raw);
             const label = 'unsupported-client';
             const { owner, repo } = context.repo;
             const issue_number = context.issue.number;
 
-            if (!result.supported) {
+            async function bestEffort(name, fn) {
               try {
-                await github.rest.issues.createLabel({
+                return await fn();
+              } catch (err) {
+                console.warn(`pr-version-gate: ${name} failed (${err.status ?? 'error'}): ${err.message}`);
+              }
+              return undefined;
+            }
+
+            if (!result.supported) {
+              await bestEffort('createLabel', () =>
+                github.rest.issues.createLabel({
                   owner,
                   repo,
                   name: label,
                   color: 'd97706',
                   description: 'Contribution from an unsupported or unversioned BillCollector client',
-                });
-              } catch (err) {
-                if (err.status !== 422) throw err;
-              }
-              await github.rest.issues.addLabels({ owner, repo, issue_number, labels: [label] });
+                })
+              );
+              await bestEffort('addLabels', () =>
+                github.rest.issues.addLabels({ owner, repo, issue_number, labels: [label] })
+              );
               const body = [
                 '<!-- bc-version-gate -->',
                 '### Unsupported BillCollector client version',
@@ -79,17 +98,21 @@ jobs:
                 '',
                 `Please upgrade BillCollector to at least \`${result.min_contributing_version}\` and re-export the contribution, or wait for maintainer review if canonical catalog validation passes.`,
               ].join('\n');
-              const comments = await github.rest.issues.listComments({ owner, repo, issue_number });
-              const existing = comments.data.find((c) => c.body && c.body.includes('<!-- bc-version-gate -->'));
+              const comments = await bestEffort('listComments', () =>
+                github.rest.issues.listComments({ owner, repo, issue_number })
+              );
+              const existing = comments?.data?.find((c) => c.body && c.body.includes('<!-- bc-version-gate -->'));
               if (existing) {
-                await github.rest.issues.updateComment({ owner, repo, comment_id: existing.id, body });
+                await bestEffort('updateComment', () =>
+                  github.rest.issues.updateComment({ owner, repo, comment_id: existing.id, body })
+                );
               } else {
-                await github.rest.issues.createComment({ owner, repo, issue_number, body });
+                await bestEffort('createComment', () =>
+                  github.rest.issues.createComment({ owner, repo, issue_number, body })
+                );
               }
             } else {
-              try {
-                await github.rest.issues.removeLabel({ owner, repo, issue_number, name: label });
-              } catch (err) {
-                if (err.status !== 404) throw err;
-              }
+              await bestEffort('removeLabel', () =>
+                github.rest.issues.removeLabel({ owner, repo, issue_number, name: label })
+              );
             }
