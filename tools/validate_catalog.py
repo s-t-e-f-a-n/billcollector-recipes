@@ -26,6 +26,7 @@ Exit code 0: the catalog is consistent and the gate passed. Exit code
 """
 
 import argparse
+import datetime
 import hashlib
 import json
 import pathlib
@@ -41,10 +42,72 @@ REQUIRED_KEYS = (
     "version", "origin", "updated", "source",
 )
 ORIGINS = ("community", "maintainer")
+# Optional, non-contract keys. They are validated only when present so the
+# app's one-click flow can write them without breaking older apps that
+# ignore extra keys, and so REQUIRED_KEYS (the contract) stays unchanged.
+OPTIONAL_KEYS = ("country", "verified_at", "verified_by")
+# ISO 3166-1 alpha-2 codes (the 249 officially-assigned; the user-assigned
+# Kosovo "XK" is not ISO-official and is excluded). Mirrors
+# apps/billcollector/iso_countries.py in the engine so this CI gate and the
+# app never disagree about what a country code may be.
+ISO_COUNTRY_CODES = frozenset((
+    "AD", "AE", "AF", "AG", "AI", "AL", "AM", "AO", "AQ", "AR", "AS", "AT",
+    "AU", "AW", "AX", "AZ", "BA", "BB", "BD", "BE", "BF", "BG", "BH", "BI",
+    "BJ", "BL", "BM", "BN", "BO", "BQ", "BR", "BS", "BT", "BV", "BW", "BY",
+    "BZ", "CA", "CC", "CD", "CF", "CG", "CH", "CI", "CK", "CL", "CM", "CN",
+    "CO", "CR", "CU", "CV", "CW", "CX", "CY", "CZ", "DE", "DJ", "DK", "DM",
+    "DO", "DZ", "EC", "EE", "EG", "EH", "ER", "ES", "ET", "FI", "FJ", "FK",
+    "FM", "FO", "FR", "GA", "GB", "GD", "GE", "GF", "GG", "GH", "GI", "GL",
+    "GM", "GN", "GP", "GQ", "GR", "GS", "GT", "GU", "GW", "GY", "HK", "HM",
+    "HN", "HR", "HT", "HU", "ID", "IE", "IL", "IM", "IN", "IO", "IQ", "IR",
+    "IS", "IT", "JE", "JM", "JO", "JP", "KE", "KG", "KH", "KI", "KM", "KN",
+    "KP", "KR", "KW", "KY", "KZ", "LA", "LB", "LC", "LI", "LK", "LR", "LS",
+    "LT", "LU", "LV", "LY", "MA", "MC", "MD", "ME", "MF", "MG", "MH", "MK",
+    "ML", "MM", "MN", "MO", "MP", "MQ", "MR", "MS", "MT", "MU", "MV", "MW",
+    "MX", "MY", "MZ", "NA", "NC", "NE", "NF", "NG", "NI", "NL", "NO", "NP",
+    "NR", "NU", "NZ", "OM", "PA", "PE", "PF", "PG", "PH", "PK", "PL", "PM",
+    "PN", "PR", "PS", "PT", "PW", "PY", "QA", "RE", "RO", "RS", "RU", "RW",
+    "SA", "SB", "SC", "SD", "SE", "SG", "SH", "SI", "SJ", "SK", "SL", "SM",
+    "SN", "SO", "SR", "SS", "ST", "SV", "SX", "SY", "SZ", "TC", "TD", "TF",
+    "TG", "TH", "TJ", "TK", "TL", "TM", "TN", "TO", "TR", "TT", "TV", "TW",
+    "TZ", "UA", "UG", "UM", "US", "UY", "UZ", "VA", "VC", "VE", "VG", "VI",
+    "VN", "VU", "WF", "WS", "YE", "YT", "ZA", "ZM", "ZW",
+))
 
 
 def filename_for(service: str) -> str:
     return f"{PREFIX}{service.lower().replace(' ', '_')}.yaml"
+
+
+def check_optional_keys(entry: dict, service: str, errors: list) -> None:
+    """Validate the optional country / verified_at / verified_by keys.
+
+    These are not part of the catalog contract (REQUIRED_KEYS); they are
+    checked only when present and invalid, so the one-click flow can add
+    them without breaking older apps that ignore extra keys."""
+    country = entry.get("country")
+    if country is not None and (
+        not isinstance(country, str) or country not in ISO_COUNTRY_CODES
+    ):
+        errors.append(
+            f"{service}: country must be an ISO 3166-1 alpha-2 code "
+            f"(got {country!r})"
+        )
+    verified_at = entry.get("verified_at")
+    if verified_at is not None:
+        try:
+            datetime.datetime.strptime(verified_at, "%Y-%m-%d")
+        except (TypeError, ValueError):
+            errors.append(
+                f"{service}: verified_at must be YYYY-MM-DD "
+                f"(got {verified_at!r})"
+            )
+    verified_by = entry.get("verified_by")
+    if verified_by is not None and verified_by not in ORIGINS:
+        errors.append(
+            f"{service}: verified_by must be one of {ORIGINS} "
+            f"(got {verified_by!r})"
+        )
 
 
 def check_index(root: pathlib.Path, errors: list) -> int:
@@ -68,6 +131,7 @@ def check_index(root: pathlib.Path, errors: list) -> int:
                 errors.append(f"{service}: index entry missing '{key}'")
         if entry.get("origin") not in ORIGINS:
             errors.append(f"{service}: origin must be one of {ORIGINS}")
+        check_optional_keys(entry, service, errors)
         fname = filename_for(service)
         listed.add(fname)
         path = root / fname
