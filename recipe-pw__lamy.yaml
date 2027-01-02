@@ -1,0 +1,227 @@
+$schema: recipe-pw-schema.yaml
+services:
+- serviceName: lamy
+  description: Download every document that Lamy publishes for a co-owner (France) - calls for funds, charge statements, general meetings, co-ownership documents and supplier contracts.
+  steps:
+  - step: 1
+    description: Open the customer portal.
+    methods:
+    - method: goto
+      arguments:
+      - url: https://mon-espace-immo-particuliers.fr/
+  - step: 2
+    description: Refuse optional cookies if the notice is shown.
+    graceful: true
+    methods:
+    - method: get_by_text
+      arguments:
+      - text: Continuer sans accepter
+    - method: click
+      arguments:
+      - timeout: 5000
+  - step: 3
+    description: Sign in with the vault credentials or reuse the active session.
+    methods:
+    - method: login
+      arguments:
+      - success:
+          selector: 'a[href*="/mes-biens/mandat-de-syndic/"]'
+        max_failures: 2
+        timeout_ms: 60000
+        session_timeout_ms: 15000
+    steps:
+    - step: 31
+      methods:
+      - method: get_by_label
+        arguments:
+        - text: Email
+        - exact: true
+      - method: fill
+        arguments:
+        - value: '{{USERNAME}}'
+    - step: 32
+      methods:
+      - method: get_by_label
+        arguments:
+        - text: Mot de passe
+        - exact: true
+      - method: fill
+        arguments:
+        - value: '{{PASSWORD}}'
+    submit:
+      step: 33
+      methods:
+      - method: get_by_role
+        arguments:
+        - role: button
+        - name: Je me connecte
+      - method: click
+  - step: 4
+    description: Open the co-ownership. An account with several of them stops here.
+    methods:
+    - method: locator
+      arguments:
+      - selector: 'a[href*="/mes-biens/mandat-de-syndic/"]'
+    - method: click
+  # The rest of the portal is an iframe. Its menu is a dropdown at this width.
+  # The iframe gets its height once its script runs; before that, the dropdown
+  # does nothing.
+  - step: 5
+    description: Open "Mes documents".
+    methods:
+    - method: frame_locator
+      arguments:
+      - selector: 'iframe[src^="https://epc.mon-espace-immo-particuliers.fr/"][height]:not([height="0"])'
+    - method: locator
+      arguments:
+      - selector_or_locator: select.iframe-select
+    - method: select_option
+      arguments:
+      - label: Mes documents
+        timeout: 60000
+  - step: 6
+    description: Wait for the document sections.
+    methods:
+    - method: frame_locator
+      arguments:
+      - selector: 'iframe[src^="https://epc.mon-espace-immo-particuliers.fr/"]'
+    - method: locator
+      arguments:
+      - selector_or_locator: .toggleable
+    - method: first
+    - method: get_attribute
+      arguments:
+      - name: class
+        timeout: 60000
+  # Nothing on the page shows that its script has started, and a click before
+  # that is lost. This element never exists: the step is only a short wait.
+  - step: 7
+    description: Give the page's script time to start.
+    graceful: true
+    methods:
+    - method: locator
+      arguments:
+      - selector: bc-wait
+    - method: get_attribute
+      arguments:
+      - name: class
+        timeout: 5000
+  - step: 8
+    description: Unfold every section and year.
+    methods:
+    - method: frame_locator
+      arguments:
+      - selector: 'iframe[src^="https://epc.mon-espace-immo-particuliers.fr/"]'
+    - method: locator
+      arguments:
+      - selector_or_locator: ':nth-match(.toggleable:visible:has(+ .toggle-wrapper:not(:visible)), 1)'
+    - method: click_until_absent
+      arguments:
+      - progress_selector: a.js-document-download, .toggleable
+        max_clicks: 100
+        timeout_ms: 120000
+  - step: 9
+    description: Unfold the documents attached to each general meeting.
+    methods:
+    - method: frame_locator
+      arguments:
+      - selector: 'iframe[src^="https://epc.mon-espace-immo-particuliers.fr/"]'
+    - method: locator
+      arguments:
+      - selector_or_locator: ':nth-match(.deploy:not(.opened):visible, 1)'
+    - method: click_until_absent
+      arguments:
+      - progress_selector: a.js-document-download
+        max_clicks: 100
+        timeout_ms: 120000
+  # Most rows link the same document twice (title and icon): take one link.
+  # Two steps, because one is limited to ten minutes.
+  - step: 10
+    description: Download new general meeting documents.
+    methods:
+    - method: frame_locator
+      arguments:
+      - selector: 'iframe[src^="https://epc.mon-espace-immo-particuliers.fr/"]'
+    - method: locator
+      arguments:
+      - selector_or_locator: '#assemblee-generale + .toggle-wrapper a.js-document-download[data-refdoc]:has(> span), #assemblee-generale + .toggle-wrapper tr:not(:has(a.js-document-download > span)) a.js-document-download[data-refdoc]'
+    - method: download_all
+      arguments:
+      - key_attribute: data-refdoc
+        max_items: 200
+        timeout_ms: 600000
+        event_window_ms: 6000
+        incremental: true
+  - step: 11
+    description: Download every other new document.
+    methods:
+    - method: frame_locator
+      arguments:
+      - selector: 'iframe[src^="https://epc.mon-espace-immo-particuliers.fr/"]'
+    - method: locator
+      arguments:
+      - selector_or_locator: 'a.js-document-download[data-refdoc]:has(> span):not(#assemblee-generale + .toggle-wrapper *), tr:not(:has(a.js-document-download > span)) a.js-document-download[data-refdoc]:not(#assemblee-generale + .toggle-wrapper *)'
+    - method: download_all
+      arguments:
+      - key_attribute: data-refdoc
+        max_items: 200
+        timeout_ms: 600000
+        event_window_ms: 6000
+        incremental: true
+  - step: 12
+    description: Open "Les informations de ma copropriété".
+    methods:
+    - method: frame_locator
+      arguments:
+      - selector: 'iframe[src^="https://epc.mon-espace-immo-particuliers.fr/"]'
+    - method: locator
+      arguments:
+      - selector_or_locator: select.iframe-select
+    - method: select_option
+      arguments:
+      - label: Les informations de ma copropriété
+        timeout: 60000
+  - step: 13
+    description: Wait for the information page.
+    methods:
+    - method: frame_locator
+      arguments:
+      - selector: 'iframe[src^="https://epc.mon-espace-immo-particuliers.fr/"]'
+    - method: locator
+      arguments:
+      - selector_or_locator: .infoCoproprieteForm
+    - method: first
+    - method: get_attribute
+      arguments:
+      - name: class
+        timeout: 60000
+  # Nothing on the page shows that its script has started, and a click before
+  # that is lost. This element never exists: the step is only a short wait.
+  - step: 14
+    description: Give the page's script time to start.
+    graceful: true
+    methods:
+    - method: locator
+      arguments:
+      - selector: bc-wait
+    - method: get_attribute
+      arguments:
+      - name: class
+        timeout: 5000
+  - step: 15
+    description: Download every supplier contract that is not saved yet.
+    methods:
+    - method: frame_locator
+      arguments:
+      - selector: 'iframe[src^="https://epc.mon-espace-immo-particuliers.fr/"]'
+    - method: locator
+      arguments:
+      - selector_or_locator: a.js-document-download[data-refdoc]
+    - method: download_all
+      arguments:
+      - key_attribute: data-refdoc
+        max_items: 200
+        timeout_ms: 600000
+        event_window_ms: 6000
+        incremental: true
+        allow_empty: true

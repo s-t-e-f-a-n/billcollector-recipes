@@ -137,6 +137,17 @@
       "country": "DE"
     },
     {
+      "service": "lamy",
+      "name": "Lamy",
+      "description": "Calls for funds, charge statements, general meeting documents, co-ownership documents and supplier contracts from the Lamy co-owner portal",
+      "sha256": "66a0e94c1da2c99483f282a47c3dbc6828f08ee723eb7ea2b5402d226c8f3bfb",
+      "version": "1",
+      "origin": "community",
+      "updated": "2027-01-01",
+      "source": "https://github.com/s-t-e-f-a-n/billcollector-recipes/issues/22",
+      "country": "FR"
+    },
+    {
       "service": "netcologne",
       "name": "NetCologne",
       "description": "Latest invoice from the NetCologne MeineKundenwelt portal",
